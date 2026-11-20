@@ -1636,7 +1636,7 @@
     var VRM_H = 2.28;
     function refreshVisibility(a) {
       if (a.vrmData) a.vrmData.root.visible = true;
-      a.tagY = 2.45;
+      a.tagY = 2.37;
       a.headY0 = 2.04;
       a.headDrop = 0.52;
       a.headSide = 0.37;
@@ -3608,7 +3608,9 @@
         : Math.sin(t * 0.8 + a.phase) * 0.04;
       if (focusRingAgent === a)
         a.ring.material.opacity = 0.55 + Math.sin(t * 4) * 0.25;
-      projV.set(p.x, a.tagY || 1.8, p.z).project(camera);
+      var tagDrop = (a.headDrop || 0.45) - (a.drop > 0.12 ? 0.2 : 0);
+      var tagY = (a.tagY || 1.8) - sit * tagDrop + p.y;
+      projV.set(p.x, tagY, p.z).project(camera);
       var vis = projV.z < 1;
       a.tag.style.display = vis ? "block" : "none";
       if (vis) {
@@ -3629,7 +3631,7 @@
       if (a.bang) {
         if (a.bangT > 0 && vis) {
           var hdDrop = (a.headDrop || 0.45) - (a.drop > 0.12 ? 0.2 : 0);
-          var headY = (a.headY0 || 1.9) - a.sit * hdDrop + p.y;
+          var headY = (a.headY0 || 1.9) - a.sit * hdDrop + p.y + 0.42;
           var camEl = camera.matrixWorld.elements;
           var sideOff = a.headSide || 0.4;
           projV
